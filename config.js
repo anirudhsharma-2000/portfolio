@@ -17,5 +17,5 @@ window.SITE_CONFIG = {
   provider: 'json',
   url: 'https://raw.githubusercontent.com/anirudhsharma-2000/portfolio/main/content.json',
   timeoutMs: 4000,
-  fallbackUrl: '/content.json'
+  fallbackUrl: 'content.json'
 };

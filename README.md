@@ -1,6 +1,6 @@
 # anirudh.dev
 
-Personal portfolio for Anirudh Sharma. Static site, no build step, deployed on Vercel.
+Personal portfolio for Anirudh Sharma. Static site, no build step, deployed on Vercel and on GitHub Pages at https://anirudhsharma-2000.github.io/portfolio/.
 
 All text on the page (bio, stats, projects, experience, skills, education, links) lives in **`content.json`**. The page fetches it at load time, so content changes don't need a redeploy.
 
@@ -39,6 +39,10 @@ Upload images to a `media/` folder in the repo (e.g. `media/wholesale-mandi/icon
 ```
 
 Projects without an `icon` show a gradient monogram. Uploading images triggers a quick redeploy; editing which ones appear in `content.json` doesn't. Keep screenshots under ~300 KB each (WebP or compressed PNG).
+
+## GitHub Pages
+
+Pages serves the `main` branch root (Settings → Pages → Deploy from a branch → `main` / `/ (root)`), so every push to `main` redeploys in a minute or two. The site lives under `/portfolio/`, so links in `index.html` are relative, and site-root paths in `content.json` (like `/media/...` or `/resume.pdf`) are resolved against the page by `app.js`. `.nojekyll` turns off Jekyll processing. The `vercel.json` headers only apply on Vercel.
 
 ## Resume
 

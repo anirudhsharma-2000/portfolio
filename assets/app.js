@@ -7,7 +7,7 @@ const CFG = Object.assign({
   provider: 'json',
   url: '',
   timeoutMs: 4000,
-  fallbackUrl: '/content.json'
+  fallbackUrl: 'content.json'
 }, window.SITE_CONFIG || {});
 
 /* ---------- fetching ---------- */
@@ -82,7 +82,12 @@ const asList = (v) => {
 };
 // tiny, safe inline markup: escape first, then **bold** and _italic_
 const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|\W)_(.+?)_(?=\W|$)/g, '$1<em>$2</em>');
-const safeUrl = (u) => /^(https?:|mailto:|\/|#)/i.test(String(u || '').trim()) ? String(u).trim() : '';
+const safeUrl = (u) => {
+  const s = String(u || '').trim();
+  if (!/^(https?:|mailto:|\/|#)/i.test(s)) return '';
+  // site-root paths like "/media/x.png" resolve against the page, so the site also works under a sub-path (GitHub Pages)
+  return /^\/(?!\/)/.test(s) ? s.slice(1) : s;
+};
 const setText = (sel, v) => { const el = $(sel); if (el && v != null && v !== '') el.textContent = v; };
 const ext = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>`;
 const STAR = `<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.82 5.98 6.52.8-4.8 4.48 1.24 6.46L12 17.1l-5.78 3.22 1.24-6.46-4.8-4.48 6.52-.8z"/></svg>`;
