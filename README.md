@@ -1,6 +1,6 @@
 # anirudh.dev
 
-Personal portfolio for Anirudh Sharma. Static site, no build step, deployed on Vercel and on GitHub Pages at https://anirudhsharma-2000.github.io/portfolio/.
+Personal portfolio for Anirudh Sharma. Static site, no build step, deployed at https://anirudhs.dev/.
 
 All text on the page (bio, stats, projects, experience, skills, education, links) lives in **`content.json`**. The page fetches it at load time, so content changes don't need a redeploy.
 
